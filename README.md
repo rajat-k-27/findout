@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Catch the Hearts ❤️ (But It's You)
 
-## Getting Started
+Mobile-first mini game built with Next.js App Router, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Add your own assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Put your girlfriend photos in:
 
-## Learn More
+- public/images/img1.jpg
+- public/images/img2.jpg
 
-To learn more about Next.js, take a look at the following resources:
+Put voice notes and optional soft background music in:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- public/audio/voice1.mp3
+- public/audio/voice2.mp3
+- public/audio/bg.mp3
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can change the list of assets and funny popup messages in data/gameData.js.
 
-## Deploy on Vercel
+## Game flow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Tap hearts for points.
+2. Tap funny photos to trigger quick meme popups.
+3. Tap rare voice orbs to pause the game and play a voice note.
+4. Finish in 25 seconds to get your result and final emotional screen.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
