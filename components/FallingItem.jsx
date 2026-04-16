@@ -7,6 +7,11 @@ import { motion } from "framer-motion";
 export default function FallingItem({ item, onTap, paused }) {
   const [imgError, setImgError] = useState(false);
 
+  const handlePointerDown = (event) => {
+    event.preventDefault();
+    onTap(item);
+  };
+
   const baseClasses =
     "absolute -translate-x-1/2 -translate-y-1/2 touch-manipulation select-none";
 
@@ -15,7 +20,7 @@ export default function FallingItem({ item, onTap, paused }) {
       <motion.button
         type="button"
         aria-label="Catch heart"
-        onClick={() => onTap(item)}
+        onPointerDown={handlePointerDown}
         className={`${baseClasses} text-4xl`}
         style={{ left: `${item.x}%`, top: `${item.y}svh` }}
         whileTap={{ scale: 0.82 }}
@@ -32,7 +37,7 @@ export default function FallingItem({ item, onTap, paused }) {
       <motion.button
         type="button"
         aria-label="Catch funny image"
-        onClick={() => onTap(item)}
+        onPointerDown={handlePointerDown}
         className={`${baseClasses} overflow-hidden rounded-2xl border-2 border-white/35 bg-slate-800 shadow-lg`}
         style={{
           left: `${item.x}%`,
@@ -62,7 +67,7 @@ export default function FallingItem({ item, onTap, paused }) {
     <motion.button
       type="button"
       aria-label="Open voice note"
-      onClick={() => onTap(item)}
+      onPointerDown={handlePointerDown}
       className={`${baseClasses} flex items-center justify-center rounded-full border border-cyan-100/70 bg-cyan-300/30 text-3xl shadow-[0_0_26px_rgba(45,212,191,0.75)]`}
       style={{
         left: `${item.x}%`,
